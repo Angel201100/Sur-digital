@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function Carousel({ slides = [], autoPlay = true, interval = 5000 }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -64,6 +65,12 @@ export default function Carousel({ slides = [], autoPlay = true, interval = 5000
                 <p className="mb-2 text-xs font-bold uppercase tracking-[.22em] text-teal">Soluciones digitales</p>
                 <h2 className="text-2xl font-bold sm:text-4xl">{slide.titulo}</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-100 sm:text-base">{slide.descripcion}</p>
+                <Link
+                  to="/contacto"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink transition hover:bg-amber"
+                >
+                  Consultar este servicio <span aria-hidden="true">→</span>
+                </Link>
               </figcaption>
             </figure>
           ))}

@@ -16,7 +16,7 @@ class RegisterRequest(BaseModel):
     address: str = Field(min_length=5, max_length=200)
     phone: str = Field(pattern=PHONE_PATTERN)
     email: EmailStr
-    password: str = Field(min_length=10, max_length=128)
+    password: str = Field(min_length=10, max_length=25)
     accepted_data_policy: Literal[True]
 
     @field_validator("first_name", "last_name", "document_number", "address", "email")
@@ -27,7 +27,7 @@ class RegisterRequest(BaseModel):
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=25)
 
 
 class PasswordResetRequest(BaseModel):
@@ -36,7 +36,7 @@ class PasswordResetRequest(BaseModel):
 
 class PasswordResetConfirm(BaseModel):
     token: str = Field(min_length=20, max_length=200)
-    new_password: str = Field(min_length=10, max_length=128)
+    new_password: str = Field(min_length=10, max_length=50)
 
 
 class UserOut(BaseModel):
@@ -70,7 +70,7 @@ class AdminUserCreate(BaseModel):
     address: str = Field(min_length=5, max_length=200)
     phone: str = Field(pattern=PHONE_PATTERN)
     email: EmailStr
-    password: str = Field(min_length=10, max_length=128)
+    password: str = Field(min_length=10, max_length=50 )
     role_id: uuid.UUID
     is_active: bool = True
     accepted_data_policy: bool = True

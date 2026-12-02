@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { authApi } from '../../services/api.js'
 import {
   getPasswordRequirements,
@@ -228,9 +229,9 @@ export default function RegisterModal({ open, onClose, onRegistered }) {
               />
               <span>
                 Acepto el tratamiento de mis datos personales según la{' '}
-                <a className="font-semibold text-teal-dark underline" href="/politica-de-datos" target="_blank" rel="noreferrer">
+                <Link className="font-semibold text-teal-dark underline" to="/politica-de-datos">
                   política de datos personales
-                </a>
+                </Link>
                 .
               </span>
             </label>

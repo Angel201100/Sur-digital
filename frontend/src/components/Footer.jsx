@@ -23,6 +23,7 @@ export default function Footer() {
           <Link className="hover:text-teal" to="/nosotros">¿Quiénes somos?</Link>
           <Link className="hover:text-teal" to="/contacto">Contacto</Link>
           <Link className="hover:text-teal" to="/login">Iniciar sesión</Link>
+          <Link className="hover:text-teal" to="/politica-de-datos">Política de datos</Link>
         </nav>
 
         <div className="text-sm">

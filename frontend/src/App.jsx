@@ -11,6 +11,7 @@ import Login from './pages/Login.jsx'
 import Nosotros from './pages/Nosotros.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import RecoverPassword from './pages/RecoverPassword.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
 
 function NotFound() {
   return (
@@ -39,32 +40,35 @@ function RequirePermission({ code, children }) {
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<PublicLayout />}>
-        <Route index element={<Index />} />
-        <Route path="/nosotros" element={<Nosotros />} />
-        <Route path="/contacto" element={<Contacto />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/recuperar-contrasena" element={<RecoverPassword />} />
-        <Route path="/politica-de-datos" element={<PrivacyPolicy />} />
-        <Route path="/acceso-denegado" element={<AccessDenied />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute>
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<AdminDashboard />} />
-        <Route path="users" element={<RequirePermission code="users.read"><AdminResource resource="users" /></RequirePermission>} />
-        <Route path="clients" element={<RequirePermission code="clients.read"><AdminResource resource="clients" /></RequirePermission>} />
-        <Route path="roles" element={<RequirePermission code="roles.read"><AdminRoles /></RequirePermission>} />
-        <Route path="permissions" element={<RequirePermission code="permissions.read"><AdminResource resource="permissions" /></RequirePermission>} />
-        <Route path="services" element={<RequirePermission code="services.read"><AdminResource resource="services" /></RequirePermission>} />
-      </Route>
-    </Routes>
+    <>
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<Index />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/recuperar-contrasena" element={<RecoverPassword />} />
+          <Route path="/politica-de-datos" element={<PrivacyPolicy />} />
+          <Route path="/acceso-denegado" element={<AccessDenied />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="users" element={<RequirePermission code="users.read"><AdminResource resource="users" /></RequirePermission>} />
+          <Route path="clients" element={<RequirePermission code="clients.read"><AdminResource resource="clients" /></RequirePermission>} />
+          <Route path="roles" element={<RequirePermission code="roles.read"><AdminRoles /></RequirePermission>} />
+          <Route path="permissions" element={<RequirePermission code="permissions.read"><AdminResource resource="permissions" /></RequirePermission>} />
+          <Route path="services" element={<RequirePermission code="services.read"><AdminResource resource="services" /></RequirePermission>} />
+        </Route>
+      </Routes>
+      <WhatsAppButton />
+    </>
   )
 }

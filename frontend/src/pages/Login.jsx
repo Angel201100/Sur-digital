@@ -66,14 +66,14 @@ export default function Login() {
         {registered && <div className="mt-5"><Alert type="success">Cuenta creada correctamente. Ya puedes iniciar sesión.</Alert></div>}
         {visibleError && <div className="mt-5"><Alert>{visibleError}</Alert></div>}
 
-        <form className="mt-6 space-y-5" onSubmit={submit} noValidate>
+        <form className="mt-6 space-y-5" onSubmit={submit} autoComplete="off" noValidate>
           <FormField name="login-email" label="Correo electrónico" error={emailError} valid={touched.email && !emailError}>
             {(state) => (
               <input
                 id="login-email"
-                name="email"
+                name="login-email"
                 type="email"
-                autoComplete="email"
+                autoComplete="off"
                 maxLength={254}
                 value={email}
                 onChange={(event) => { setEmail(event.target.value); setTouched((current) => ({ ...current, email: true })) }}
@@ -88,9 +88,9 @@ export default function Login() {
             {(state) => (
               <input
                 id="login-password"
-                name="password"
+                name="login-password"
                 type="password"
-                autoComplete="current-password"
+                autoComplete="new-password"
                 maxLength={128}
                 value={password}
                 onChange={(event) => { setPassword(event.target.value); setTouched((current) => ({ ...current, password: true })) }}
