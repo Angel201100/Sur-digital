@@ -56,13 +56,12 @@ Neon administra el servidor y la base de datos; no ejecutes `createdb` ni instal
 ### 2. Configurar e iniciar el backend
 
 ```powershell
-Copy-Item backend\.env.example backend\.env
 py -3 -m venv backend\.venv
 backend\.venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
 ```
 
-Edita `backend\.env` (no se versiona):
+Crea y configura `backend\.env` localmente (no se versiona):
 
 - `DATABASE_URL`: cadena copiada de **Neon Console → Connect**. Para el API usa la cadena pooled (host con `-pooler`), conserva `sslmode=require` y no publiques ni subas la cadena. El backend adapta `postgresql://` al driver Psycopg 3 y exige TLS.
 - `JWT_SECRET`: clave aleatoria de al menos 32 caracteres.
@@ -152,3 +151,47 @@ El proyecto conserva las diez imágenes, sus títulos y textos del primer entreg
 La API implementa envío de recuperación por SMTP con enlace de un solo uso, caducidad de 30 minutos y hash almacenado. Configura SMTP antes de probar ese flujo. Para producción, añade migraciones versionadas, limitación de intentos, política de privacidad revisada, renovación/revocación de JWT y proveedor de correo operativo.
 
 El navegador gestiona sesiones mediante JWT almacenado en `sessionStorage` (o `localStorage` cuando se marca «Recordarme»); en un despliegue público se recomienda migrar a cookies `HttpOnly`, `Secure`, `SameSite` y aplicar TLS.
+
+## Arrancar el proyecto en Windows
+
+Antes del primer arranque, confirma que ejecutaste `backend/database/schema.sql` en Neon y configuraste las variables de `backend\.env`, especialmente `DATABASE_URL`, `JWT_SECRET`, `INITIAL_ADMIN_EMAIL` e `INITIAL_ADMIN_PASSWORD`. El frontend usa `http://127.0.0.1:8000/api`, como indica `frontend\.env.example`.
+
+### Preparación (solo la primera vez)
+
+Desde la carpeta raíz del proyecto:
+
+```powershell
+py -3 -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+npm --prefix frontend install
+```
+
+Si `frontend\.env` todavía no existe, créalo desde el ejemplo:
+
+```powershell
+Copy-Item frontend\.env.example frontend\.env
+```
+
+### Terminal 1: backend
+
+Abre una terminal PowerShell en la carpeta raíz del proyecto:
+
+```powershell
+Set-Location backend
+.\.venv\Scripts\Activate.ps1
+python -m app.seed_admin
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+`python -m app.seed_admin` configura o actualiza la cuenta administrativa usando los valores de `backend\.env`; ejecútalo la primera vez o cuando quieras sincronizar esos valores. Deja esta terminal abierta. La API y su documentación estarán disponibles en `http://127.0.0.1:8000` y `http://127.0.0.1:8000/docs`.
+
+### Terminal 2: frontend
+
+Abre otra terminal PowerShell en la carpeta raíz del proyecto:
+
+```powershell
+Set-Location frontend
+npm run dev
+```
+
+Deja esta terminal abierta y abre la dirección que muestre Vite, normalmente `http://localhost:5173`. La comprobación de salud del backend está en `http://127.0.0.1:8000/health`. Para detener cualquiera de los servidores, presiona `Ctrl+C` en su terminal.
